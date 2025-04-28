@@ -7,7 +7,17 @@ function makeQueryClient() {
   return new QueryClient({
     defaultOptions: {
       queries: {
-        staleTime: 60 * 1000,
+        // Increase stale time to 5 minutes to reduce refetching
+        staleTime: 5 * 60 * 1000,
+        // Disable automatic background refetching
+        refetchOnWindowFocus: false,
+        refetchOnMount: false,
+        refetchOnReconnect: false,
+        // Increase retry delay and limit retries
+        retryDelay: (attemptIndex) => Math.min(1000 * 2 ** attemptIndex, 30000),
+        retry: 2, // Only retry twice
+        // Add a timeout to prevent long-running queries
+        gcTime: 10 * 60 * 1000, // 10 minutes
       },
     },
   })

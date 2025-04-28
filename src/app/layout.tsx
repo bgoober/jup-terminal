@@ -13,6 +13,7 @@ const links: { label: string; path: string }[] = [
   // More links...
   { label: 'Home', path: '/' },
   { label: 'Account', path: '/account' },
+  { label: 'Swap', path: '/swap'}
 ]
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
